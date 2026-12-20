@@ -31,6 +31,9 @@ Neovim, zsh, tmux, git and dev tooling for my machines, managed with
    rustup default stable && rustup component add rust-analyzer
    ```
 
+   In Claude Code, check `claude plugin list` and install any plugin from
+   `claude/settings.json` that's missing with `claude plugin install <name>`.
+
 5. Open a new shell, then `nvim` (installs plugins on first launch).
 
 ## Day to day

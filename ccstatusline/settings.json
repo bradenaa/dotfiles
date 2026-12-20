@@ -1,0 +1,125 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "1",
+        "type": "model",
+        "color": "white",
+        "rawValue": true
+      },
+      {
+        "id": "2",
+        "type": "separator"
+      },
+      {
+        "id": "3",
+        "type": "context-bar",
+        "color": "yellow",
+        "rawValue": true,
+        "metadata": {
+          "display": "progress-short"
+        }
+      },
+      {
+        "id": "4",
+        "type": "separator"
+      },
+      {
+        "id": "7bd2369c-52d0-4031-90ba-f04f16fff854",
+        "type": "session-cost",
+        "rawValue": true
+      },
+      {
+        "id": "b42abb20-4031-475f-8e65-bfffdb42b233",
+        "type": "separator"
+      },
+      {
+        "id": "d6bc3faf-3abf-483c-abe4-0c8b144d29d5",
+        "type": "session-clock",
+        "rawValue": true
+      }
+    ],
+    [
+      {
+        "id": "c878d7ce-8a17-49bd-b4d3-b10f87f3c9f2",
+        "type": "vim-mode",
+        "color": "",
+        "metadata": {
+          "format": "word"
+        }
+      },
+      {
+        "id": "23a3dedd-4058-43f1-aeb4-15cc181f5898",
+        "type": "separator"
+      },
+      {
+        "id": "4947993e-bdbe-4977-a754-4c302a7f0a33",
+        "type": "git-branch"
+      },
+      {
+        "id": "0d50cfa3-91d0-4dbe-9b0a-4bd24beea05c",
+        "type": "separator"
+      },
+      {
+        "id": "d14f7753-1d26-40eb-a931-983eb2681f7c",
+        "type": "git-deletions"
+      },
+      {
+        "id": "be04034c-6bc1-48fd-87a5-595799a2ed8e",
+        "type": "separator",
+        "character": " "
+      },
+      {
+        "id": "086c962b-820a-462c-b8d9-87c523a002a8",
+        "type": "git-insertions"
+      },
+      {
+        "id": "f37e1d2a-512e-42a8-a0dd-011585451432",
+        "type": "separator"
+      },
+      {
+        "id": "85e31933-8d7c-46ea-86ac-7bd4a9ca2b7a",
+        "type": "thinking-effort",
+        "rawValue": true
+      }
+    ],
+    [
+      {
+        "id": "b45eff53-11cb-4b54-b097-84ab8de6ddb5",
+        "type": "compaction-counter",
+        "metadata": {
+          "nerdFont": "true"
+        }
+      },
+      {
+        "id": "342f17b4-7666-4820-b376-604916e51f27",
+        "type": "separator"
+      },
+      {
+        "id": "261a0174-f86d-485f-9572-7e00bcc4de30",
+        "type": "tokens-cached",
+        "rawValue": false
+      }
+    ]
+  ],
+  "flexMode": "full-until-compact",
+  "compactThreshold": 60,
+  "colorLevel": 2,
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
+  }
+}

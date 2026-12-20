@@ -27,6 +27,13 @@ in
   xdg.configFile."ghostty/config".source = link "ghostty/config";
   home.file.".prettierrc".source = link "prettier/prettierrc.json";
 
+  # Claude Code writes settings.json itself (e.g. /model), so it's a live link.
+  home.file.".claude/settings.json".source = link "claude/settings.json";
+  xdg.configFile."ccstatusline/settings.json".source = link "ccstatusline/settings.json";
+  # settings.json points the local plugin marketplace here, the same path on
+  # every machine whatever the checkout location.
+  home.file.".claude/dotfiles-marketplace".source = link "claude";
+
   # Keys are added to the agent on first use (one passphrase prompt per
   # session). The agent itself is per-OS: see linux.nix / darwin.nix.
   programs.ssh = {
