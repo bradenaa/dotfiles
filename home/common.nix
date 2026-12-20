@@ -42,6 +42,9 @@ in
     pnpm
     rustup
 
+    # Deploy CLIs
+    netlify-cli
+
     # Editor
     neovim
     tree-sitter # nvim-treesitter compiles parsers with this
