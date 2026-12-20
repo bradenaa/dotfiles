@@ -24,12 +24,11 @@ Don't hardcode `~/code/dotfiles` anywhere else.
 - `home/git.nix`: git config, global ignores and attributes (`programs.git`).
 - `home/tmux.nix`: tmux options and plugins (`programs.tmux`).
 - `home/linux.nix`, `home/darwin.nix`: OS-specific additions (ssh-agent, GNU
-  coreutils on macOS, etc.).
+  coreutils on macOS, macOS `defaults` via `targets.darwin.defaults`, etc.).
 - Config files, one directory per tool: `nvim/`, `zsh/` (`zshenv`, `zshrc`),
   `tmux/tmux.conf`, `starship/`, `ghostty/`, `prettier/`, `ccstatusline/`
   (Claude Code status line layout).
-- `macos/set-defaults.sh`: macOS `defaults write` script, run by hand.
-  `adv360/`: keyboard layout notes. `vscode/`: unmanaged.
+- `adv360/`: keyboard layout notes. `vscode/`: unmanaged.
 - `claude/`: Claude Code user settings (`settings.json`, linked to
   `~/.claude/settings.json`) and a local plugin marketplace (`ty-lsp`, which
   Claude uses for Python). The other LSP plugins come from

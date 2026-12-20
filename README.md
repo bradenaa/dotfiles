@@ -51,5 +51,5 @@ details.
 
 ## macOS defaults
 
-`macos/set-defaults.sh` sets Dock, key repeat and screenshot preferences. Run it
-by hand.
+Dock, key repeat and screenshot preferences are set by `home/darwin.nix` on each
+`switch`. Run `killall Dock` afterwards to see Dock changes.
