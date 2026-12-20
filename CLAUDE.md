@@ -19,28 +19,35 @@ Don't hardcode `~/code/dotfiles` anywhere else.
   `mkHome`.
 - `home/common.nix`: packages (toolchains, LSPs, formatters) and the nvim link.
   Imports the modules below.
-- `home/shell.nix`: zsh, starship, ghostty, prettier links; ssh client config.
+- `home/shell.nix`: zsh, starship, ghostty, prettier, Claude Code links; ssh
+  client config.
 - `home/git.nix`: git config, global ignores and attributes (`programs.git`).
 - `home/tmux.nix`: tmux options and plugins (`programs.tmux`).
 - `home/linux.nix`, `home/darwin.nix`: OS-specific additions (ssh-agent, GNU
   coreutils on macOS, etc.).
 - Config files, one directory per tool: `nvim/`, `zsh/` (`zshenv`, `zshrc`),
-  `tmux/tmux.conf`, `starship/`, `ghostty/`, `prettier/`.
+  `tmux/tmux.conf`, `starship/`, `ghostty/`, `prettier/`, `ccstatusline/`
+  (Claude Code status line layout).
 - `macos/set-defaults.sh`: macOS `defaults write` script, run by hand.
   `adv360/`: keyboard layout notes. `vscode/`: unmanaged.
-- `claude/`: local Claude Code plugin marketplace (`ty-lsp`, which Claude uses
-  for Python). Not applied by `switch`; set up once per machine with
-  `claude plugin marketplace add <checkout>/claude && claude plugin install ty-lsp@dotfiles`.
-  The other LSP plugins come from `claude-plugins-official` and use the
-  Nix-installed servers.
+- `claude/`: Claude Code user settings (`settings.json`, linked to
+  `~/.claude/settings.json`) and a local plugin marketplace (`ty-lsp`, which
+  Claude uses for Python). The other LSP plugins come from
+  `claude-plugins-official` and use the Nix-installed servers.
+  - `settings.json` finds the marketplace at `~/.claude/dotfiles-marketplace`, a
+    link to `<checkout>/claude`, so the path is the same on every machine. Don't
+    run `claude plugin marketplace add` for it: that writes this machine's
+    absolute path into the shared file.
+  - Claude Code edits `settings.json` itself (`/model`, `/config`, plugin
+    installs), so expect diffs there; commit what should be shared.
 
 ### Which files are live vs. built
 
-| File                                                   | How it's applied                                   | Edit takes effect                                           |
-| ------------------------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------- |
-| `nvim/`, `zsh/*`, `starship/`, `ghostty/`, `prettier/` | symlinked to the checkout                          | immediately (new shell / reload)                            |
-| `tmux/tmux.conf`                                       | read into the generated `~/.config/tmux/tmux.conf` | after `switch`, then `tmux source ~/.config/tmux/tmux.conf` |
-| git, ssh config                                        | generated from `home/*.nix`                        | after `switch`                                              |
+| File                                                                                            | How it's applied                                   | Edit takes effect                                           |
+| ----------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
+| `nvim/`, `zsh/*`, `starship/`, `ghostty/`, `prettier/`, `claude/settings.json`, `ccstatusline/` | symlinked to the checkout                          | immediately (new shell / reload)                            |
+| `tmux/tmux.conf`                                                                                | read into the generated `~/.config/tmux/tmux.conf` | after `switch`, then `tmux source ~/.config/tmux/tmux.conf` |
+| git, ssh config                                                                                 | generated from `home/*.nix`                        | after `switch`                                              |
 
 ### Machine-specific settings
 
