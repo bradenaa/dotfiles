@@ -1,20 +1,23 @@
 # dotfiles
 
 Neovim, zsh, tmux, git and dev tooling for my machines, managed with
-[Nix](https://nixos.org) and [home-manager](https://github.com/nix-community/home-manager).
+[Nix](https://nixos.org) and
+[home-manager](https://github.com/nix-community/home-manager).
 
-| Machine | Config name |
-|---|---|
-| Arch Linux desktop | `arch` |
-| Apple Silicon work Mac | `work-mac` |
-| Intel personal Mac | `personal-mac` |
+| Machine                | Config name    |
+| ---------------------- | -------------- |
+| Arch Linux desktop     | `arch`         |
+| Apple Silicon work Mac | `work-mac`     |
+| Intel personal Mac     | `personal-mac` |
 
 ## New machine
 
-1. Install Nix: `curl -fsSL https://install.determinate.systems/nix | sh -s -- install`
-2. Clone anywhere, e.g. `git clone git@github.com:bradenaa/dotfiles.git ~/code/dotfiles`.
-   Make sure that machine's `dotfiles = "..."` entry in `flake.nix` is the
-   absolute clone path (`switch` refuses to run if it isn't).
+1. Install Nix:
+   `curl -fsSL https://install.determinate.systems/nix | sh -s -- install`
+2. Clone anywhere, e.g.
+   `git clone git@github.com:bradenaa/dotfiles.git ~/code/dotfiles`. Make sure
+   that machine's `dotfiles = "..."` entry in `flake.nix` is the absolute clone
+   path (`switch` refuses to run if it isn't).
 3. Apply (moves any existing conflicting files to `*.backup`):
 
    ```sh
