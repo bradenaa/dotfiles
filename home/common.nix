@@ -42,6 +42,8 @@ in
     pnpm
     rustup
 
+    gh # GitHub CLI: PRs, issues
+
     # Deploy CLIs
     netlify-cli
 
