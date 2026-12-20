@@ -62,12 +62,11 @@
           modules = [ ./home/linux.nix ];
         };
 
-        # TODO: confirm username (`whoami`) and clone path on this machine.
         personal-mac = mkHome {
           system = "x86_64-darwin";
-          username = "braden";
-          homeDirectory = "/Users/braden";
-          dotfiles = "/Users/braden/code/dotfiles";
+          username = "bradenaltstatt";
+          homeDirectory = "/Users/bradenaltstatt";
+          dotfiles = "/Users/bradenaltstatt/code/dotfiles";
           modules = [ ./home/darwin.nix ];
           nixpkgs = inputs.nixpkgs-intel-darwin;
           home-manager = inputs.home-manager-intel-darwin;

@@ -6,7 +6,10 @@ if [[ $OSTYPE == darwin* ]]; then
   path=(~/.local/bin ~/.cargo/bin ~/.nix-profile/bin /nix/var/nix/profiles/default/bin $path)
 fi
 
-# History (size and file are set in zshenv)
+# History. Set here, not in zshenv: macOS's /etc/zshrc overrides all three.
+HISTFILE="$XDG_DATA_HOME/zsh/history"
+HISTSIZE=10000
+SAVEHIST=10000
 setopt SHARE_HISTORY        # write immediately and share between sessions
 setopt EXTENDED_HISTORY     # record timestamps
 setopt HIST_IGNORE_ALL_DUPS # drop older duplicates

@@ -2,6 +2,7 @@
 # (it's the login shell); only its config is managed here.
 {
   config,
+  lib,
   pkgs,
   dotfiles,
   ...
@@ -11,6 +12,11 @@ let
 in
 {
   home.packages = [ pkgs.starship ];
+
+  # zsh won't create HISTFILE's directory, and history is silently lost without it.
+  home.activation.zshHistoryDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p "${config.xdg.dataHome}/zsh"
+  '';
 
   # zshenv sets ZDOTDIR, and child shells (tmux panes, scripts) inherit it, so
   # they look for zshenv there instead of in ~.
@@ -26,6 +32,8 @@ in
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
+    # Machine-specific hosts (not in the repo).
+    includes = [ "config.local" ];
     settings."*".AddKeysToAgent = "yes";
   };
 }
