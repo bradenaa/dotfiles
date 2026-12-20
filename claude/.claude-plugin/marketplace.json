@@ -7,7 +7,7 @@
     {
       "name": "ty-lsp",
       "description": "Python type checking and code intelligence via ty (Astral)",
-      "source": "./plugins/ty-lsp"
+      "source": "./claude/plugins/ty-lsp"
     }
   ]
 }
