@@ -46,6 +46,8 @@ Don't hardcode `~/code/dotfiles` anywhere else.
 
 - Shell: `~/.config/zsh/local.zsh` (untracked, sourced last by `zshrc`), e.g.
   project SDK paths or tools installed outside Nix.
+- SSH: `~/.ssh/config.local` (untracked, included by the generated config) for
+  per-machine hosts.
 - Git: `~/.gitconfig.local` (untracked, included by the generated config), or a
   module in the machine's `mkHome` entry for things worth committing (e.g. work
   email via `programs.git.settings.user.email`).
