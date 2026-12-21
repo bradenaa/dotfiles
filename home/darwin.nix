@@ -1,10 +1,27 @@
 # macOS-only settings.
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  tmuxTerminfo = pkgs.runCommand "tmux-256color.terminfo" { } ''
+    ${pkgs.ncurses}/bin/infocmp -x -A ${pkgs.ncurses}/share/terminfo tmux-256color > $out
+  '';
+in
 {
   home.packages = with pkgs; [
     coreutils # GNU ls etc., so zsh aliases work the same as on Linux
     ncurses # tmux-256color terminfo, which macOS doesn't ship
   ];
+
+  # macOS's zsh uses the system ncurses, which can't read Nix's compiled
+  # tmux-256color, so zle mishandles keys like Backspace inside tmux. Compile it
+  # with the system tic into ~/.terminfo, which both ncurses versions read.
+  home.activation.tmuxTerminfo = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run /usr/bin/tic -x -o "$HOME/.terminfo" ${tmuxTerminfo}
+  '';
 
   home.sessionVariables.TERMINFO_DIRS = "${config.home.profileDirectory}/share/terminfo:/usr/share/terminfo";
 
