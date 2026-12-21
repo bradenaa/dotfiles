@@ -33,6 +33,13 @@ Neovim, zsh, tmux, git and dev tooling for my machines, managed with
 
    In Claude Code, check `claude plugin list` and install any plugin from
    `claude/settings.json` that's missing with `claude plugin install <name>`.
+   `ty-lsp@dotfiles` fails until the `dotfiles` marketplace is registered; this
+   registers it from `settings.json` without writing a machine path into it:
+
+   ```sh
+   CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 claude -p /usage >/dev/null
+   claude plugin install ty-lsp@dotfiles
+   ```
 
 5. Open a new shell, then `nvim` (installs plugins on first launch).
 
