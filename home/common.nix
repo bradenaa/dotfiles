@@ -46,6 +46,7 @@ in
 
     # Deploy CLIs
     netlify-cli
+    flyctl
     supabase-cli
 
     # Editor
