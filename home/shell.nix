@@ -30,6 +30,7 @@ in
   # Claude Code writes settings.json itself (e.g. /model), so it's a live link.
   home.file.".claude/settings.json".source = link "claude/settings.json";
   xdg.configFile."ccstatusline/settings.json".source = link "ccstatusline/settings.json";
+  xdg.configFile."ccstatusline/subagents.mjs".source = link "ccstatusline/subagents.mjs";
   # settings.json points the local plugin marketplace here, the same path on
   # every machine whatever the checkout location.
   home.file.".claude/dotfiles-marketplace".source = link "claude";

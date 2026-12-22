@@ -38,6 +38,17 @@
         "id": "d6bc3faf-3abf-483c-abe4-0c8b144d29d5",
         "type": "session-clock",
         "rawValue": true
+      },
+      {
+        "id": "7ff1780f-b71f-42c2-9bbe-21f87224d1ce",
+        "type": "separator"
+      },
+      {
+        "id": "da125ff6-8636-4183-bb39-d9a7b38334ca",
+        "type": "custom-command",
+        "commandPath": "node ~/.config/ccstatusline/subagents.mjs",
+        "timeout": 1000,
+        "color": "magenta"
       }
     ],
     [

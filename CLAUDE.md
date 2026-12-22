@@ -27,7 +27,8 @@ Don't hardcode `~/code/dotfiles` anywhere else.
   coreutils on macOS, macOS `defaults` via `targets.darwin.defaults`, etc.).
 - Config files, one directory per tool: `nvim/`, `zsh/` (`zshenv`, `zshrc`),
   `tmux/tmux.conf`, `starship/`, `ghostty/`, `prettier/`, `ccstatusline/`
-  (Claude Code status line layout).
+  (Claude Code status line layout, plus `subagents.mjs`, a custom widget that
+  shows running subagents).
 - `adv360/`: keyboard layout notes. `vscode/`: unmanaged.
 - `claude/`: Claude Code user settings (`settings.json`, linked to
   `~/.claude/settings.json`) and a local plugin marketplace (`ty-lsp`, which
