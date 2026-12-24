@@ -31,9 +31,11 @@ Don't hardcode `~/code/dotfiles` anywhere else.
   shows running subagents).
 - `adv360/`: keyboard layout notes. `vscode/`: unmanaged.
 - `claude/`: Claude Code user settings (`settings.json`, linked to
-  `~/.claude/settings.json`) and a local plugin marketplace (`ty-lsp`, which
-  Claude uses for Python). The other LSP plugins come from
-  `claude-plugins-official` and use the Nix-installed servers.
+  `~/.claude/settings.json`), global instructions for every project
+  (`CLAUDE.md`, linked to `~/.claude/CLAUDE.md`: Linear tracking and the repo →
+  product table) and a local plugin marketplace (`ty-lsp`, which Claude uses for
+  Python). The other LSP plugins come from `claude-plugins-official` and use the
+  Nix-installed servers.
   - `settings.json` finds the marketplace at `~/.claude/dotfiles-marketplace`, a
     link to `<checkout>/claude`, so the path is the same on every machine. Don't
     run `claude plugin marketplace add` for it: that writes this machine's
@@ -43,11 +45,11 @@ Don't hardcode `~/code/dotfiles` anywhere else.
 
 ### Which files are live vs. built
 
-| File                                                                                            | How it's applied                                   | Edit takes effect                                           |
-| ----------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
-| `nvim/`, `zsh/*`, `starship/`, `ghostty/`, `prettier/`, `claude/settings.json`, `ccstatusline/` | symlinked to the checkout                          | immediately (new shell / reload)                            |
-| `tmux/tmux.conf`                                                                                | read into the generated `~/.config/tmux/tmux.conf` | after `switch`, then `tmux source ~/.config/tmux/tmux.conf` |
-| git, ssh config                                                                                 | generated from `home/*.nix`                        | after `switch`                                              |
+| File                                                                                                                | How it's applied                                   | Edit takes effect                                           |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
+| `nvim/`, `zsh/*`, `starship/`, `ghostty/`, `prettier/`, `claude/settings.json`, `claude/CLAUDE.md`, `ccstatusline/` | symlinked to the checkout                          | immediately (new shell / reload)                            |
+| `tmux/tmux.conf`                                                                                                    | read into the generated `~/.config/tmux/tmux.conf` | after `switch`, then `tmux source ~/.config/tmux/tmux.conf` |
+| git, ssh config                                                                                                     | generated from `home/*.nix`                        | after `switch`                                              |
 
 ### Machine-specific settings
 
